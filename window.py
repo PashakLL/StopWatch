@@ -1,5 +1,6 @@
 import tkinter as tk
 
+
 root = tk.Tk()
 root.title("Помодоро")
 label = tk.Label(root, text="Нажмите", font=("Arial", 60))
@@ -42,9 +43,12 @@ def start():
 
 
 def reset():
-    root.after_cancel(job["id"])
-    label.config(text="Нажмите")
-    button_start.config(state="normal")
+    if job["id"] is not None:
+        root.after_cancel(job["id"])
+        label.config(text="Нажмите")
+        button_start.config(state="normal")
+    else:
+        label.config(text="Отсчет не начался")
 
 
 button_start = tk.Button(root, text="Старт", command=start)
